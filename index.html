@@ -108,7 +108,7 @@
 		</div>
 		<div class="transport">
 			<h2>Расчет стоимости доставки цветка из Эквадора в консолидации FLEX</h2>
-			<p>Тариф 7,95$ за кг + 10$ авианакладная</p>
+			<p>Тариф 8,10$ за кг + 10$ авианакладная</p>
 			<div>
 				<h3>Введите объемный вес в кг</h3> <input type="number" min="1" max="10000000" step="1" id="input3"
 					name="name" required size="6">
@@ -118,7 +118,7 @@
 		</div>
 		<div class="transport">
 			<h2>Расчет стоимости доставки цветка из Голландии</h2>
-			<h3>Тариф 1850$ за паллет</h3>
+			<h3>Тариф 1950$ за паллет</h3>
 			<div id="nlFirst">
 				<div class="rotate">
 					<p>Формат</p>
@@ -299,10 +299,10 @@
 				return rate * 0.04;
 			}
 
-			// Эквадор: 7.95 $/кг + 10 $ — доллары, курс не нужен
-			function ecuadorUsd(kg) { return kg * 7.95 + 10; }
+			// Эквадор: 8.10 $/кг + 10 $ — доллары, курс не нужен
+			function ecuadorUsd(kg) { return kg * 8.10 + 10; }
 
-			// Голландия: по каждой коробке 1850 / вмещается_на_паллет * кол-во
+			// Голландия: по каждой коробке 1950 / вмещается_на_паллет * кол-во
 			function nlTotal() {
 				let sum = 0;
 				nlBoxes.forEach(box => {
@@ -312,7 +312,7 @@
 					const qty = Number(qtyInput?.value);
 					const perPallet = Number(perPalletText);
 					if (qty > 0 && Number.isFinite(perPallet) && perPallet > 0) {
-						const v = 1850 / perPallet * qty; out6.textContent = v.toFixed(4);
+						const v = 1950 / perPallet * qty; out6.textContent = v.toFixed(4);
 						sum += v;
 					} else { out6.textContent = ''; }
 				}); return sum;
